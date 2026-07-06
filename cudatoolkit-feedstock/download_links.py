@@ -1,4 +1,6 @@
 #!/bin/bash/python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
 
 # A script to find all of the download links for cuda packages
 # associated with NVIDIA Linux4Tegra
@@ -15,10 +17,10 @@ def recurse_links(library):
     output = {}
 
 
-    stdout = check_output(["apt-get", 
-                           "install", 
+    stdout = check_output(["apt-get",
+                           "install",
                            "--reinstall",
-                           "--print-uris", 
+                           "--print-uris",
                            "-qq",
                            library])
     if stdout:
@@ -32,8 +34,8 @@ def recurse_links(library):
         # library does not itself have a package to download, but probably has depends
         output[library] = {'link':None,'name':None,'md5':None}
 
-    
-    # Search for dependencies    
+
+    # Search for dependencies
     stdout = check_output(["apt-cache","depends",library]).decode("utf-8").splitlines()
     Depends = [x.strip(" Depends:") for x in stdout if "Depends" in x]
     nvidia_depends = [x for x in Depends if any(word in x for word in ["cuda","nvidia","cublas"])]
@@ -41,7 +43,7 @@ def recurse_links(library):
     # Get the download links and md5s for those dependencies
     if nvidia_depends:
         [output.update(recurse_links(library)) for library in nvidia_depends]
-    
+
     return output
 
 
