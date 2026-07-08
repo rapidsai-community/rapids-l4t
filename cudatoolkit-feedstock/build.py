@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
 from __future__ import print_function
 import fnmatch
 import platform
@@ -40,12 +43,12 @@ def download_from_url(url, dst):
             unit='B', unit_scale=True, desc=url.split('/')[-1])
 
     req = requests.get(url, stream=True)
-    
+
     with(open(dst, 'ab')) as f:
         for chunk in req.iter_content(chunk_size=1024):
             if chunk:
                 f.write(chunk)
-                if file_size: 
+                if file_size:
                     pbar.update(1024)
         if pbar: pbar.close()
     return file_size
@@ -464,8 +467,8 @@ class LinuxExtractor(Extractor):
             else:
                 # Nvidia's RHEL7 based runfiles don't use embedded runfiles
                 # Once the toolkit is extracted, it ends up in a directory called "cuda-toolkit'
-                # the --extract runfile command is used because letting the runfile do an "install" 
-                # results in attempted installs of .pc and doc files into standard Linux locations, 
+                # the --extract runfile command is used because letting the runfile do an "install"
+                # results in attempted installs of .pc and doc files into standard Linux locations,
                 # which is not what we want.
                 # The "--override" runfile command to disable the compiler check since we are not
                 # installing the driver here.
@@ -502,7 +505,7 @@ class DebExtractor(Extractor):
             os.mkdir(os.path.join(self.src_dir,'deb_archives'))
         except FileExistsError:
             pass
-        
+
         for package in deb_sources.keys():
             if deb_sources[package]['link']:
                 dl_url = deb_sources[package]['link']
@@ -514,7 +517,7 @@ class DebExtractor(Extractor):
     def check_md5(self):
         # Need to overwrite this super also, debfile md5s are included in
         # download yaml created by download_links.py
-        
+
         with open(self.config_blob,'r') as thefile:
             deb_sources = yaml.load(thefile)
 
@@ -523,7 +526,7 @@ class DebExtractor(Extractor):
                 dl_path = os.path.join(self.src_dir,'deb_archives', deb_sources[package]['name'])
                 md5sum = md5(dl_path)
                 assert md5sum.startswith(deb_sources[package]['md5'][:-7])
-                
+
 
         return
 
@@ -570,7 +573,7 @@ class DebExtractor(Extractor):
                 tmppath = file_dict[path]
                 assert os.path.isfile(tmppath), 'missing {0}'.format(tmppath)
                 pathsforlib.append(tmppath)
-            
+
             if self.symlinks: # deal with symlinked items
                 # get all DSOs
                 concrete_dsos = [x for x in pathsforlib
@@ -607,7 +610,7 @@ class DebExtractor(Extractor):
                 print('copying %s to %s' % (fn, self.output_dir))
                 shutil.copy(fn, self.output_dir)
 
-            
+
 
 
     def extract(self):
@@ -630,9 +633,9 @@ class DebExtractor(Extractor):
 
             self.copy(tmpd)
 
-    
 
-        
+
+
 
 def getplatform():
 
@@ -647,7 +650,7 @@ def getplatform():
     else:
         raise RuntimeError('Unknown platform')
 
-dispatcher = {'linux': LinuxExtractor, 
+dispatcher = {'linux': LinuxExtractor,
               'linux-aarch64':DebExtractor,
               'windows': WindowsExtractor}
 
@@ -665,7 +668,7 @@ def _main():
     # get an extractor
     plat = getplatform()
     extractor_impl = dispatcher[plat]
-        
+
     extractor = extractor_impl(config_version, config, config[plat])
 
     # download binaries
