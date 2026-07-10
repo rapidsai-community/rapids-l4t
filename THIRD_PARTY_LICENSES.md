@@ -78,6 +78,10 @@ Copyright Apache Arrow / arrow-cpp / pyarrow contributors - Apache-2.0
 Attribution Statements: See the upstream license source for copyright and attribution notices applicable to Apache Arrow / arrow-cpp / pyarrow.
 License Text(https://github.com/apache/arrow/blob/main/LICENSE.txt)
 
+Copyright LLVM contributors - University of Illinois/NCSA Open Source License
+Attribution Statements: See the bundled LLVM license file for copyright and attribution notices applicable to LLVM components referenced by the arrow-cpp feedstock.
+License Text(arrow-cpp-feedstock/recipe/LLVM_LICENSE.txt)
+
 Copyright CUDA Toolkit contributors - NVIDIA Software License Agreement
 Attribution Statements: See the upstream license source for copyright and attribution notices applicable to CUDA Toolkit.
 License Text(cudatoolkit-feedstock/LICENSE)
